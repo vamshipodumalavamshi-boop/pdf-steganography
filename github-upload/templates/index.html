@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Steganography</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 PDF Steganography</h1>
+            <p>Hide PDF files inside images using LSB steganography</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('encode')">Encode</button>
+            <button class="tab-btn" onclick="switchTab('decode')">Decode</button>
+        </div>
+
+        <!-- Encode Tab -->
+        <div id="encode-tab" class="tab-content active">
+            <div class="card">
+                <h2>Hide PDF in Image</h2>
+                <form id="encode-form">
+                    <div class="form-group">
+                        <label for="pdf-file">Select PDF File:</label>
+                        <input type="file" id="pdf-file" accept=".pdf" required>
+                        <span class="file-info" id="pdf-info"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cover-image">Select Cover Image:</label>
+                        <input type="file" id="cover-image" accept="image/*" required>
+                        <span class="file-info" id="image-info"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <span id="encode-btn-text">Encode PDF</span>
+                        <span id="encode-spinner" class="spinner" style="display:none;"></span>
+                    </button>
+                </form>
+                
+                <div id="encode-result" class="result" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- Decode Tab -->
+        <div id="decode-tab" class="tab-content">
+            <div class="card">
+                <h2>Extract PDF from Image</h2>
+                <form id="decode-form">
+                    <div class="form-group">
+                        <label for="encoded-image">Select Encoded Image:</label>
+                        <input type="file" id="encoded-image" accept="image/*" required>
+                        <span class="file-info" id="encoded-info"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <span id="decode-btn-text">Decode PDF</span>
+                        <span id="decode-spinner" class="spinner" style="display:none;"></span>
+                    </button>
+                </form>
+                
+                <div id="decode-result" class="result" style="display:none;"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>⚠️ Use PNG format for encoded images. JPEG compression will corrupt hidden data.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
